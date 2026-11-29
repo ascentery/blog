@@ -45,6 +45,12 @@ pre{background:var(--raised);padding:14px 16px;border-radius:4px;overflow-x:auto
 hr{border:none;border-top:1px solid var(--edge);margin:2.2em 0}
 article,.cta{max-width:720px}
 figure.hero{margin:0 0 30px}figure.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--raised)}
+figure.vid .vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#000;cursor:pointer}
+figure.vid .vp img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.13);border-radius:0}
+figure.vid .vp button{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;padding:0}
+figure.vid .vp:hover svg rect{fill-opacity:1}
+figure.vid .vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+figure.vid figcaption{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0 0}
 .ph{display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--raised),var(--ground));border:1px solid var(--edge);border-radius:3px;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
 a.card{display:block;text-decoration:none;color:var(--bone)}
