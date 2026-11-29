@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Below the Root: The Game That Climbed First · Ascentery</title><meta name="description" content="A 1984 game quietly invented the explore-and-unlock structure years before the famous ones, then let you talk your way out of fights."><link rel="canonical" href="https://blog.ascentery.io/p/below-the-root-climbed-first/">
+<meta name="theme-color" content="#14161f"><link rel="icon" type="image/svg+xml" href="https://blog.ascentery.io/favicon.svg">
+<meta property="og:site_name" content="Ascentery"><meta property="og:type" content="article"><meta property="og:title" content="Below the Root: The Game That Climbed First · Ascentery"><meta property="og:description" content="A 1984 game quietly invented the explore-and-unlock structure years before the famous ones, then let you talk your way out of fights."><meta property="og:url" content="https://blog.ascentery.io/p/below-the-root-climbed-first/"><meta property="og:image" content="https://blog.ascentery.io/img/below-the-root-climbed-first.png"><meta property="article:published_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Ascentery blog" href="https://blog.ascentery.io/feed.xml">
+<style>
+@font-face{font-family:'Newsreader';src:url('https://ascentery.io/fonts/Newsreader-VariableFont_opsz,wght.ttf') format('truetype-variations');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('https://ascentery.io/fonts/Newsreader-Italic-VariableFont_opsz,wght.ttf') format('truetype-variations');font-weight:300 500;font-style:italic;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('https://ascentery.io/fonts/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('https://ascentery.io/fonts/IBMPlexMono-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+:root{--ground:#14161f;--raised:#1c1f2b;--edge:#2e3347;--bone:#e8e0cd;--dim:#9a937f;--ochre:#e3a44f;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box}html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--bone);font-family:var(--serif);font-size:19px;line-height:1.7;min-height:100vh}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--edge)}
+a{color:var(--ochre)}
+.in{max-width:1080px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--edge)}
+header.top .in{display:flex;align-items:center;gap:18px;height:58px}
+header.top a{text-decoration:none}
+a.brand{font-family:var(--serif);font-size:20px;color:var(--bone)}
+nav.nw{display:flex;gap:2px;flex:1;overflow-x:auto;align-self:stretch}
+nav.nw a{display:flex;align-items:center;padding:0 12px;font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--dim)}
+nav.nw a:hover{background:var(--raised)}
+nav.nw a.on{color:var(--bone);box-shadow:inset 0 -2px 0 var(--ochre)}
+.grow{flex:1}
+a.solid{background:var(--ochre);border-radius:2px;padding:8px 16px;font-family:var(--mono);font-size:12.5px;font-weight:500;color:#241a08;white-space:nowrap}
+details.nn{display:none;position:relative}
+details.nn summary{list-style:none;cursor:pointer;padding:10px 0 10px 8px;color:var(--dim);display:flex;align-items:center}
+details.nn summary::-webkit-details-marker{display:none}
+details.nn[open] summary{color:var(--bone)}
+details.nn .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:170px;background:var(--raised);border:1px solid var(--edge);border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:2px;z-index:41}
+details.nn .menu a{padding:9px 12px;font-family:var(--mono);font-size:12.5px;color:var(--bone);border-radius:2px}
+details.nn .menu a.on{color:var(--ochre)}details.nn .menu a:hover{background:var(--ground)}
+@media (max-width:640px){nav.nw{display:none}details.nn{display:block}.grow{display:block}}
+main{padding:34px 0 20px}
+h1{font-family:var(--serif);font-weight:400;color:var(--bone);font-size:clamp(1.9rem,5.5vw,2.6rem);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2,h3{font-family:var(--serif);font-weight:500;color:var(--bone);line-height:1.25;margin:2em 0 .5em}h2{font-size:1.6rem}h3{font-size:1.25rem}
+.meta{font-family:var(--mono);font-size:11px;color:var(--dim);margin:0 0 30px;letter-spacing:.03em}
+.label{font-family:var(--mono);font-size:11px;color:var(--ochre);margin:0 0 8px}
+img,video{max-width:100%;height:auto;border-radius:3px}
+blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--ochre);color:var(--dim);font-style:italic}
+code{font-family:var(--mono);font-size:.85em;background:var(--raised);padding:.1em .35em;border-radius:3px}
+pre{background:var(--raised);padding:14px 16px;border-radius:4px;overflow-x:auto}pre code{background:none;padding:0}
+hr{border:none;border-top:1px solid var(--edge);margin:2.2em 0}
+article,.cta{max-width:720px}
+figure.hero{margin:0 0 30px}figure.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--raised)}
+figure.vid .vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#000;cursor:pointer}
+figure.vid .vp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+figure.vid .vp img.yt{transform:scale(1.13)}
+figure.vid .vp button{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--ochre);border-radius:3px;background:rgba(20,22,31,.55);color:var(--ochre);font-family:var(--mono);font-size:12.5px;cursor:pointer}
+figure.vid .vp:hover button,figure.vid .vp button:focus-visible{background:rgba(201,154,46,.92);color:#241a08}
+figure.vid .vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+figure.vid figcaption{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0 0}
+.ph{display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--raised),var(--ground));border:1px solid var(--edge);border-radius:3px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+a.card{display:block;text-decoration:none;color:var(--bone)}
+a.card .t{font-family:var(--serif);font-size:18px;line-height:1.25;margin:10px 2px 0;color:var(--bone)}
+a.card:hover .t{color:var(--ochre)}
+a.card .d{margin:6px 2px 0;font-size:1rem;line-height:1.55;color:var(--dim)}
+a.card .m{font-family:var(--mono);font-size:11px;color:var(--dim);margin:6px 2px 0}
+.feat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:34px;text-decoration:none;color:var(--bone)}
+.feat .t{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0 0 8px;color:var(--bone)}
+.feat:hover .t{color:var(--ochre)}
+.feat .d{font-size:1.05rem;line-height:1.55;color:var(--dim);margin:0 0 12px}
+.feat .m{font-family:var(--mono);font-size:11px;color:var(--dim)}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:12px}.feat .t{font-size:24px}}
+ul.posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.cta{margin:56px 0 0;padding:18px 20px;background:var(--raised);border:1px solid var(--edge);border-radius:4px;font-size:1rem;line-height:1.7}
+.cta a.b{display:inline-block;margin:8px 10px 0 0;padding:7px 14px;border:1px solid var(--ochre);border-radius:3px;text-decoration:none;font-family:var(--mono);font-size:12.5px}
+footer{margin-top:56px;padding:20px 0 40px;border-top:1px solid var(--edge);display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px}
+footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ochre)}footer span{color:var(--dim)}</style></head><body>
+<header class="top"><div class="in">
+<a class="brand" href="https://ascentery.io/">Ascentery</a>
+<details class="nn"><summary aria-label="Menu"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu"><a href="https://blog.ascentery.io/">Browse</a><a class="on" href="https://blog.ascentery.io/">Blog</a><a href="https://ascentery.io/support">Support</a></div></details>
+<nav class="nw"><a href="https://blog.ascentery.io/">Browse</a><a class="on" href="https://blog.ascentery.io/">Blog</a><a href="https://ascentery.io/support">Support</a></nav>
+<span class="grow"></span><a class="solid" href="https://ascentery.io/browse">Play free</a>
+</div></header>
+<main><div class="in"><article><figure class="hero"><img src="https://blog.ascentery.io/img/below-the-root-climbed-first.png" alt="Below the Root: The Game That Climbed First"></figure><h1>Below the Root: The Game That Climbed First</h1><p class="meta">29 November 2026</p><p>Some games arrive early and get remembered. Others arrive early and get filed under &quot;oh, that was a thing?&quot; Below the Root, released in 1984, belongs to the second pile, which is a shame, because it was doing the kind of thing that later got whole genres named after it while the rest of the industry was still figuring out whether a player could jump.</p>
+<p>The easy joke is that Below the Root predates the games everyone credits with inventing its structure, and the easy joke is also true. It is a side-scrolling world you explore, where your reachable territory grows as you gain abilities, and you are meant to move back and forth through places you have already been because you can now do something you could not do before. That is the shape of a great many beloved games. Below the Root got there first and got a fraction of the applause, which is roughly the career arc of a comedian who writes the bit everyone else gets famous performing.</p>
+<p>What makes it worth revisiting is not just the novelty of the date. It is that the game treats its world as a place with a way of life in it. The setting is a forest society, and the thing you can do that most adventure games of the era would never think to offer is talk instead of fight. Encounters can be resolved by finding the right approach to the person in front of you, which sounds like a small thing until you remember how many games of the period responded to every problem with a sword and a hit point total. Here, the social option is not a novelty bolted on the side. It is a route through the game.</p>
+<p>And it moves. Smoothly, at a pace that feels closer to a later console era than to the stiffer, more deliberate walking of its contemporaries. For a game from 1984, it is startlingly pleasant to just be in. You can hop, you can climb, you can wander a canopy and a forest floor and feel the difference in the air between them, and none of it requires you to guess a verb first. The movement is the argument. A world you can traverse comfortably is a world you will actually explore, and exploration is the whole engine here.</p>
+<p>That combination, a growing map plus a gentle social layer, is why the game keeps getting rediscovered by people who assumed the early 80s were strictly a text-and-punctuation affair. There is a good, detailed account of how it came together, along with <a href="https://www.timeextension.com/features/the-making-of-below-the-root-the-1984-metroidvania-masterpiece-that-predates-metroid-and-castlevania">maps and screenshots</a>, and it is worth reading next to actually playing the thing, because the two together make the point better than either alone.</p>
+<p>So play it. It runs in a browser, no archaeology required: <a href="https://below-the-root.saul.pw">Below the Root</a> is a click away, and it holds up in the way that matters, which is that you want to see what is past the next trunk. The pace is unhurried but never sluggish, the world is worth poking at, and the ability to solve a problem with a conversation rather than a collision is a pleasure that has not aged a day.</p>
+<p>The strange part is how few people know the name. A game that got there first, did it well, and then watched the credit drift to the ones who came after is a familiar story in every medium, and it is never less annoying for being familiar. Below the Root is the origin story that never got the origin-story treatment. The least you can do is give it an afternoon and find out why the ones who did find it keep telling everyone else to look.</p>
+<p>If you&#39;d like to help fund the next cutscene, there&#39;s a <a href="https://ko-fi.com/ascentery">Ko-fi page</a>.</p>
+</article><div class="cta">Ascentery is an open-command adventure game platform where the game understands whatever you throw at it, and its characters can role-play and hold real, unscripted conversations with you.<br><a class="b" href="https://ascentery.io/browse">Play free</a><a class="b" href="https://ascentery.io/support">Support Ascentery</a></div>
+<footer><a href="https://ko-fi.com/ascentery" target="_blank" rel="noopener">Support on Ko-fi</a><a href="https://www.buymeacoffee.com/ascentery" target="_blank" rel="noopener">Buy me a coffee</a><a href="https://www.patreon.com/Ascentery" target="_blank" rel="noopener">Patreon</a><span>© Ascentery</span></footer></div></main></body></html>
