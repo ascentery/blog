@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adventuron: A Workshop That Fits in a Browser Tab · Ascentery</title><meta name="description" content="A fond, fast look at Adventuron, a text adventure maker that runs in a browser, teaches coding sideways, and sends games to computers older than some of us."><link rel="canonical" href="https://blog.ascentery.io/p/adventuron-workshop-in-a-browser-tab/">
+<meta name="theme-color" content="#14161f"><link rel="icon" type="image/svg+xml" href="https://blog.ascentery.io/favicon.svg">
+<meta property="og:site_name" content="Ascentery"><meta property="og:type" content="article"><meta property="og:title" content="Adventuron: A Workshop That Fits in a Browser Tab · Ascentery"><meta property="og:description" content="A fond, fast look at Adventuron, a text adventure maker that runs in a browser, teaches coding sideways, and sends games to computers older than some of us."><meta property="og:url" content="https://blog.ascentery.io/p/adventuron-workshop-in-a-browser-tab/"><meta property="og:image" content="https://blog.ascentery.io/img/adventuron-workshop-in-a-browser-tab.png"><meta property="article:published_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Ascentery blog" href="https://blog.ascentery.io/feed.xml">
+<style>
+@font-face{font-family:'Newsreader';src:url('https://ascentery.io/fonts/Newsreader-VariableFont_opsz,wght.ttf') format('truetype-variations');font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url('https://ascentery.io/fonts/Newsreader-Italic-VariableFont_opsz,wght.ttf') format('truetype-variations');font-weight:300 500;font-style:italic;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('https://ascentery.io/fonts/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('https://ascentery.io/fonts/IBMPlexMono-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+:root{--ground:#14161f;--raised:#1c1f2b;--edge:#2e3347;--bone:#e8e0cd;--dim:#9a937f;--ochre:#e3a44f;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box}html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--bone);font-family:var(--serif);font-size:19px;line-height:1.7;min-height:100vh}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--edge)}
+a{color:var(--ochre)}
+.in{max-width:1080px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--edge)}
+header.top .in{display:flex;align-items:center;gap:18px;height:58px}
+header.top a{text-decoration:none}
+a.brand{font-family:var(--serif);font-size:20px;color:var(--bone)}
+nav.nw{display:flex;gap:2px;flex:1;overflow-x:auto;align-self:stretch}
+nav.nw a{display:flex;align-items:center;padding:0 12px;font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--dim)}
+nav.nw a:hover{background:var(--raised)}
+nav.nw a.on{color:var(--bone);box-shadow:inset 0 -2px 0 var(--ochre)}
+.grow{flex:1}
+a.solid{background:var(--ochre);border-radius:2px;padding:8px 16px;font-family:var(--mono);font-size:12.5px;font-weight:500;color:#241a08;white-space:nowrap}
+details.nn{display:none;position:relative}
+details.nn summary{list-style:none;cursor:pointer;padding:10px 0 10px 8px;color:var(--dim);display:flex;align-items:center}
+details.nn summary::-webkit-details-marker{display:none}
+details.nn[open] summary{color:var(--bone)}
+details.nn .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:170px;background:var(--raised);border:1px solid var(--edge);border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:2px;z-index:41}
+details.nn .menu a{padding:9px 12px;font-family:var(--mono);font-size:12.5px;color:var(--bone);border-radius:2px}
+details.nn .menu a.on{color:var(--ochre)}details.nn .menu a:hover{background:var(--ground)}
+@media (max-width:640px){nav.nw{display:none}details.nn{display:block}.grow{display:block}}
+main{padding:34px 0 20px}
+h1{font-family:var(--serif);font-weight:400;color:var(--bone);font-size:clamp(1.9rem,5.5vw,2.6rem);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2,h3{font-family:var(--serif);font-weight:500;color:var(--bone);line-height:1.25;margin:2em 0 .5em}h2{font-size:1.6rem}h3{font-size:1.25rem}
+.meta{font-family:var(--mono);font-size:11px;color:var(--dim);margin:0 0 30px;letter-spacing:.03em}
+.label{font-family:var(--mono);font-size:11px;color:var(--ochre);margin:0 0 8px}
+img,video{max-width:100%;height:auto;border-radius:3px}
+blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--ochre);color:var(--dim);font-style:italic}
+code{font-family:var(--mono);font-size:.85em;background:var(--raised);padding:.1em .35em;border-radius:3px}
+pre{background:var(--raised);padding:14px 16px;border-radius:4px;overflow-x:auto}pre code{background:none;padding:0}
+hr{border:none;border-top:1px solid var(--edge);margin:2.2em 0}
+article,.cta{max-width:720px}
+figure.hero{margin:0 0 30px}figure.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--raised)}
+figure.vid .vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#000;cursor:pointer}
+figure.vid .vp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+figure.vid .vp img.yt{transform:scale(1.13)}
+figure.vid .vp button{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--ochre);border-radius:3px;background:rgba(20,22,31,.55);color:var(--ochre);font-family:var(--mono);font-size:12.5px;cursor:pointer}
+figure.vid .vp:hover button,figure.vid .vp button:focus-visible{background:rgba(201,154,46,.92);color:#241a08}
+figure.vid .vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+figure.vid figcaption{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0 0}
+.ph{display:block;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--raised),var(--ground));border:1px solid var(--edge);border-radius:3px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+a.card{display:block;text-decoration:none;color:var(--bone)}
+a.card .t{font-family:var(--serif);font-size:18px;line-height:1.25;margin:10px 2px 0;color:var(--bone)}
+a.card:hover .t{color:var(--ochre)}
+a.card .d{margin:6px 2px 0;font-size:1rem;line-height:1.55;color:var(--dim)}
+a.card .m{font-family:var(--mono);font-size:11px;color:var(--dim);margin:6px 2px 0}
+.feat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:34px;text-decoration:none;color:var(--bone)}
+.feat .t{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0 0 8px;color:var(--bone)}
+.feat:hover .t{color:var(--ochre)}
+.feat .d{font-size:1.05rem;line-height:1.55;color:var(--dim);margin:0 0 12px}
+.feat .m{font-family:var(--mono);font-size:11px;color:var(--dim)}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:12px}.feat .t{font-size:24px}}
+ul.posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.cta{margin:56px 0 0;padding:18px 20px;background:var(--raised);border:1px solid var(--edge);border-radius:4px;font-size:1rem;line-height:1.7}
+.cta a.b{display:inline-block;margin:8px 10px 0 0;padding:7px 14px;border:1px solid var(--ochre);border-radius:3px;text-decoration:none;font-family:var(--mono);font-size:12.5px}
+footer{margin-top:56px;padding:20px 0 40px;border-top:1px solid var(--edge);display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px}
+footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ochre)}footer span{color:var(--dim)}</style></head><body>
+<header class="top"><div class="in">
+<a class="brand" href="https://ascentery.io/">Ascentery</a>
+<details class="nn"><summary aria-label="Menu"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu"><a href="https://blog.ascentery.io/">Browse</a><a class="on" href="https://blog.ascentery.io/">Blog</a><a href="https://ascentery.io/support">Support</a></div></details>
+<nav class="nw"><a href="https://blog.ascentery.io/">Browse</a><a class="on" href="https://blog.ascentery.io/">Blog</a><a href="https://ascentery.io/support">Support</a></nav>
+<span class="grow"></span><a class="solid" href="https://ascentery.io/browse">Play free</a>
+</div></header>
+<main><div class="in"><article><figure class="hero"><img src="https://blog.ascentery.io/img/adventuron-workshop-in-a-browser-tab.png" alt="Adventuron: A Workshop That Fits in a Browser Tab"></figure><h1>Adventuron: A Workshop That Fits in a Browser Tab</h1><p class="meta">2 December 2026</p><p>There is a particular kind of joy in being handed a toolbox and being told the only hard part is opening the lid. Adventuron is that toolbox, except the lid is a browser tab and the toolbox is a text adventure game creator. You write the game in the browser, you build the game in the browser, and you make HTML out of it in the browser, which means the whole workshop fits in a device that was already going to be open anyway. No installation ritual, no summoning circle of dependencies. Just a page and a keyboard.</p>
+<p>And a keyboard is not optional. Adventuron&#39;s editor only runs on devices with a hardware keyboard, which rules out the phone in your pocket and rules in the laptop on your knees. This is, if you squint, the most honest design decision in the whole thing. Text adventures have always been a typing medium, and the maker asks you to meet it halfway with actual keys under your actual fingers. There is something pleasingly old-fashioned about a tool that says: bring a keyboard, we have words to do.</p>
+<h2>A classroom that forgot to announce it was a classroom</h2>
+<p>Adventuron Classroom bills itself as a game creator and, in the same breath, a fun way to learn to code. That second clause is the sneaky one. You sit down to make a text adventure, and somewhere between deciding which rooms connect and which nouns a player might try, you have learned about structure, sequence and the small brutal honesty of a computer that does exactly what you wrote rather than what you meant. Nobody hands you a certificate. You just end up with a game and, mysteriously, some programming instincts.</p>
+<p>This is a much better deal than it sounds. Plenty of coding lessons begin with an abstraction and end with a shrug. Learning through a text adventure begins with a room and ends with a player typing something you did not anticipate, which is a curriculum all by itself.</p>
+<h2>Making games for machines that predate the internet</h2>
+<p>Here is the detail that makes Adventuron quietly wonderful: games made with it can be played on your desktop, on mobile, and on classic computers. Classic computers. The kind with a startup screen and a personality. The kind some of us have never touched and others of us remember with an intensity usually reserved for first bicycles.</p>
+<p>Think about the arc of that. You sit at a modern machine, in a browser, using a modern editor, and the output can run on hardware old enough to have opinions about cassette tapes. The whole point of text is that it travels light, and Adventuron leans into that. Fine graphics age like milk; a well-chosen sentence can be read on a screen from any decade.</p>
+<h2>You do not start by writing, you start by playing</h2>
+<p>Adventuron&#39;s documentation points newcomers in a sensible direction: learn to play text adventures before you build one. Its tutorial mode for Excalibur: Sword of Kings exists precisely for this, teaching the shape of the form by putting you inside it. That is the right order of operations. You would not design a board game without pushing a few pieces around first, and you should not build a text adventure without getting lost in one, typing something hopeful, and being gently informed the game did not understand.</p>
+<p>If you want a taste of the form&#39;s mischief before you commit to making one, there is a certain regal comedy to be had in the wider landscape. Read a fond comedy review of <a href="https://adventuron.io/">Adventuron</a> and you will notice the recurring theme: adventure games reward curiosity, occasionally by killing you for it. That is the medium Adventuron is built for, and it knows it.</p>
+<h2>The sample code is a hand on the shoulder</h2>
+<p>A blank editor is a staring contest you lose. Sample code is the other kind of start: here is something small and legible, change a word and watch what happens. For a beginner, that difference is everything. It turns the first hour from a wall into a doorway. The documentation, the samples and the Discord all amount to the same message, which is: yes, this is learnable, and no, you will not be doing it alone.</p>
+<p>So, the review, honestly: Adventuron is a browser-based text adventure creator that teaches a little coding on the side, insists on a real keyboard, publishes to half the computers ever built, and starts you off by playing rather than writing. It asks for a keyboard and gives back a machine that could run your story on a machine older than your story. That is a fair trade, and a rare one.</p>
+<p>The only risk is the obvious one. You open the tab to look around, you type one room description, and you look up to find the afternoon has quietly departed. Every workshop has that effect. This one just happens to be shaped like a page.</p>
+</article>
+<footer><a href="https://ko-fi.com/ascentery" target="_blank" rel="noopener">Support on Ko-fi</a><a href="https://www.buymeacoffee.com/ascentery" target="_blank" rel="noopener">Buy me a coffee</a><a href="https://www.patreon.com/Ascentery" target="_blank" rel="noopener">Patreon</a><span>© Ascentery</span></footer></div></main><script>(function () {
+  if (location.hostname !== "blog.ascentery.io") return;
+  var URL_ = "https://ddyzkwwkfcnvisgklkhl.supabase.co/functions/v1/track", IDLE = 30 * 60 * 1000, BEAT = 15000, ACTIVE = 60000;
+  var K = { vid: "asc_vid", sess: "asc_sess", consent: "asc_track_consent", off: "asc_off" };
+  function rd(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function wr(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  try {
+    var q = new URLSearchParams(location.search).get("notrack");
+    if (q === "1") wr(K.off, "1"); else if (q === "0") { try { localStorage.removeItem(K.off); } catch (e) {} }
+  } catch (e) {}
+  if (rd(K.off) === "1") return;
+  try {
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.webdriver) return;
+    if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+  } catch (e) {}
+  function uuid() {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var europe = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik))/.test(tz);
+  var vid = rd(K.vid); if (!vid) { vid = uuid(); wr(K.vid, vid); }
+  var sid = null, on = false, lastActive = Date.now(), recent = {};
+  function send(p) {
+    try {
+      p.vid = vid; p.sid = sid;
+      fetch(URL_, { method: "POST", keepalive: true, mode: "cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(p) }).catch(function () {});
+    } catch (e) {}
+  }
+  function facts() {
+    var ua = navigator.userAgent || "";
+    var br = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /Firefox\/|FxiOS/.test(ua) ? "Firefox" : /Chrome\/|CriOS/.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other";
+    var touch = navigator.maxTouchPoints > 1;
+    var os = /Windows/.test(ua) ? "Windows" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Macintosh|Mac OS X/.test(ua) ? (touch ? "iOS" : "macOS") : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "Other";
+    var small = Math.min(screen.width || 0, screen.height || 0), coarse = false;
+    try { coarse = matchMedia("(pointer: coarse)").matches; } catch (e) {}
+    var dev = coarse || touch ? (small && small < 600 ? "phone" : "tablet") : "desktop";
+    var ref = ""; try { var h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (h && h !== location.hostname) ref = h; } catch (e) {}
+    var utm = ""; try { utm = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
+    return { site: "blog", tz: tz, dev: dev, br: br, os: os, sw: screen.width || 0, sh: screen.height || 0, lang: (navigator.language || "").slice(0, 12), ref: ref, utm: utm, path: location.pathname };
+  }
+  function visit() {
+    var now = Date.now(), s = null, fresh = false;
+    try { s = JSON.parse(rd(K.sess) || "null"); } catch (e) { s = null; }
+    if (!s || !s.id || now - s.last > IDLE) { s = { id: uuid(), last: now }; fresh = true; } else if (now - s.last > 5000) { s.last = now; }
+    wr(K.sess, JSON.stringify(s)); sid = s.id;
+    return fresh;
+  }
+  function begin() {
+    if (on) return; on = true;
+    var f = visit(), p = location.pathname.slice(0, 120);
+    if (f) { var d = facts(); d.k = "start"; send(d); } else { send({ k: "page", path: p }); }
+    var t = function () { lastActive = Date.now(); };
+    ["pointerdown", "keydown", "touchstart", "wheel", "scroll"].forEach(function (e) { window.addEventListener(e, t, { passive: true, capture: true }); });
+    setInterval(function () {
+      if (document.hidden || Date.now() - lastActive > ACTIVE) return;
+      visit(); send({ k: "beat", sec: BEAT / 1000 });
+    }, BEAT);
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+      if (!a || !a.href) return;
+      if (a.href.indexOf("https://ascentery.io/browse") !== 0 && !(a.classList && a.classList.contains("solid"))) return;
+      var key = "cta|" + p, now = Date.now();
+      if (now - (recent[key] || 0) < 5000) return;
+      recent[key] = now; visit(); send({ k: "event", type: "cta_click", path: p });
+    }, true);
+  }
+  function ask() {
+    var bar = document.createElement("div");
+    bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Visit counting");
+    bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 16px;background:#14161f;color:#E8E4D6;border-top:1px solid #2e3347;font:13px/1.5 'IBM Plex Mono',Menlo,monospace;";
+    var tx = document.createElement("span");
+    tx.textContent = "We count visits with a random ID kept in your browser (no name, email or IP address) to see how Ascentery is used. OK?";
+    function mk(label, yes) {
+      var b = document.createElement("button"); b.textContent = label;
+      b.style.cssText = "cursor:pointer;padding:6px 14px;border-radius:2px;font:inherit;border:1px solid #E8E4D6;" + (yes ? "background:#E8E4D6;color:#14161f;" : "background:transparent;color:#E8E4D6;");
+      b.onclick = function () { wr(K.consent, yes ? "yes" : "no"); bar.remove(); if (yes) begin(); };
+      return b;
+    }
+    bar.appendChild(tx); bar.appendChild(mk("Yes", true)); bar.appendChild(mk("No", false));
+    document.body.appendChild(bar);
+  }
+  if (europe) { var c = rd(K.consent); if (c === "yes") begin(); else if (c !== "no") ask(); } else begin();
+})();</script></body></html>
